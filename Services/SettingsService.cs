@@ -22,6 +22,8 @@ public sealed class AppSettings
     public List<SavedPlace> Favorites { get; set; } = new();
     public List<SavedPlace> Recents { get; set; } = new();
     public int SessionGapMinutes { get; set; } = 30;
+    /// <summary>Szerokość listy zdjęć (px) ustawiona przeciągnięciem podziału; null = domyślna.</summary>
+    public double? PhotoListWidth { get; set; }
     /// <summary>Ręcznie ustawiony czas lokalny zdjęcia (ścieżka → czas), np. po przesunięciu na liście.</summary>
     public Dictionary<string, DateTime> TimeOverrides
     {

@@ -37,72 +37,110 @@
                 <MenuItem Header="_O programie (wersja, autor, licencja)…" Click="AboutMenu_Click"/>
             </MenuItem>
         </Menu>
-        <Border Grid.Row="1" Padding="8,4" Background="#F1F1F1" BorderBrush="#DDD" BorderThickness="0,0,0,1">
+        <Border Grid.Row="1" Padding="6,3" Background="#F1F1F1" BorderBrush="#DDD" BorderThickness="0,0,0,1">
+            <!-- Pasek z grup: przy zwężaniu okna do nowej linii przechodzi cała grupa (etykieta zostaje przy swoich przyciskach). -->
             <WrapPanel x:Name="ToolbarPanel" Orientation="Horizontal">
                 <WrapPanel.Resources>
+                    <Style TargetType="Border" x:Key="ToolGroup">
+                        <Setter Property="Background" Value="#FAFAFA"/>
+                        <Setter Property="BorderBrush" Value="#D9D9D9"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="CornerRadius" Value="4"/>
+                        <Setter Property="Padding" Value="6,0,6,0"/>
+                        <Setter Property="Margin" Value="0,2,6,2"/>
+                    </Style>
                     <Style TargetType="Button">
                         <Setter Property="Margin" Value="6,3,0,3"/>
-                        <Setter Property="Padding" Value="10,4"/>
+                        <Setter Property="Padding" Value="10,3"/>
                     </Style>
                 </WrapPanel.Resources>
-                <TextBlock Text="Folder:" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <TextBox x:Name="FolderBox" Width="360" IsReadOnly="True" VerticalContentAlignment="Center" Margin="0,3"/>
-                <Button Content="Otwórz folder…" Click="OpenFolderBtn_Click" FontWeight="SemiBold"
-                        ToolTip="Wczytuje zdjęcia z folderu (zastępuje obecną listę). Można też przeciągnąć folder na okno."/>
-                <Button Content="+ Dodaj folder…" Click="AddFolderBtn_Click"
-                        ToolTip="Dołącza zdjęcia z kolejnego folderu do listy (np. drugi aparat, drugi dzień wyjazdu)"/>
-                <CheckBox x:Name="SubfoldersCheck" Content="z podfolderami" VerticalAlignment="Center" Margin="8,0,0,0"
-                          Click="SubfoldersCheck_Click" ToolTip="Wczytuj zdjęcia także z podfolderów"/>
-                <Button x:Name="RefreshBtn" Content="Odśwież" Click="RefreshBtn_Click"
-                        ToolTip="Wczytuje ponownie zdjęcia z otwartych folderów (np. po zmianach w Eksploratorze)"/>
-                <Button x:Name="ClearPhotosBtn" Content="Wyczyść listę" Click="RemoveFoldersMenu_Click"
-                        ToolTip="Zamyka wszystkie otwarte foldery i czyści listę zdjęć oraz mapę. Pliki na dysku pozostają bez zmian."/>
-                <Button Content="Ułóż kolejność…" Click="OrderBtn_Click"
-                        ToolTip="Osobny widok dużych miniatur: przeciągnij zdjęcie ze złą datą we właściwe miejsce na osi czasu"/>
-                <TextBlock x:Name="CountText" Margin="12,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
-                <TextBlock Text="Pokaż:" VerticalAlignment="Center" Margin="10,0,4,0"/>
-                <ComboBox x:Name="GpsFilterCombo" Width="130" Margin="0,3" VerticalContentAlignment="Center" SelectedIndex="0"
-                          SelectionChanged="GpsFilterCombo_SelectionChanged"
-                          ToolTip="Filtr listy zdjęć: wszystkie, tylko z lokalizacją (GPS) albo tylko bez lokalizacji">
-                    <ComboBoxItem Content="wszystkie"/>
-                    <ComboBoxItem Content="z lokalizacją"/>
-                    <ComboBoxItem Content="bez lokalizacji"/>
-                </ComboBox>
 
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="10,4"/>
-                <TextBlock Text="Ślad GPS:" VerticalAlignment="Center"/>
-                <Button Content="Wczytaj…" Click="LoadTrackBtn_Click"
-                        ToolTip="GPX, KML lub JSON z historii lokalizacji Google (Records.json, Timeline.json, Semantic Location History)"/>
-                <Button Content="Wyczyść" Click="ClearTrackBtn_Click"
-                        ToolTip="Usuwa wszystkie wczytane ślady GPS z mapy i z pamięci programu (pliki śladów pozostają na dysku)"/>
-                <TextBlock x:Name="TrackInfo" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="#555"/>
+                <Border Style="{StaticResource ToolGroup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Folder:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="FolderBox" Width="230" IsReadOnly="True" VerticalContentAlignment="Center" Margin="0,3"/>
+                        <Button Content="Otwórz folder…" Click="OpenFolderBtn_Click" FontWeight="SemiBold"
+                                ToolTip="Wczytuje zdjęcia z folderu (zastępuje obecną listę). Można też przeciągnąć folder na okno."/>
+                        <Button Content="+ Dodaj folder…" Click="AddFolderBtn_Click"
+                                ToolTip="Dołącza zdjęcia z kolejnego folderu do listy (np. drugi aparat, drugi dzień wyjazdu)"/>
+                        <CheckBox x:Name="SubfoldersCheck" Content="z podfolderami" VerticalAlignment="Center" Margin="8,0,0,0"
+                                  Click="SubfoldersCheck_Click" ToolTip="Wczytuj zdjęcia także z podfolderów"/>
+                    </StackPanel>
+                </Border>
 
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="10,4"/>
-                <TextBlock Text="Foldery ref.:" VerticalAlignment="Center"
-                           ToolTip="Zdjęcia z GPS z tych folderów (np. z telefonu) służą tylko jako źródło podpowiedzi"/>
-                <Button Content="+ Dodaj…" Click="AddRefFolderBtn_Click"
-                        ToolTip="Folder ze zdjęciami z telefonu (z lokalizacją) z tego samego okresu — źródło podpowiedzi pozycji"/>
-                <Button Content="Wyczyść" Click="ClearRefFoldersBtn_Click"
-                        ToolTip="Usuwa wszystkie foldery referencyjne (zdjęcia na dysku pozostają bez zmian)"/>
-                <TextBlock x:Name="RefInfo" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="#555"/>
+                <Border Style="{StaticResource ToolGroup}">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="RefreshBtn" Content="Odśwież" Click="RefreshBtn_Click" Margin="0,3,0,3"
+                                ToolTip="Wczytuje ponownie zdjęcia z otwartych folderów (np. po zmianach w Eksploratorze)"/>
+                        <Button x:Name="ClearPhotosBtn" Content="Wyczyść listę" Click="RemoveFoldersMenu_Click"
+                                ToolTip="Zamyka wszystkie otwarte foldery i czyści listę zdjęć oraz mapę. Pliki na dysku pozostają bez zmian."/>
+                        <Button Content="Ułóż kolejność…" Click="OrderBtn_Click"
+                                ToolTip="Osobny widok dużych miniatur: przeciągnij zdjęcie ze złą datą we właściwe miejsce na osi czasu"/>
+                    </StackPanel>
+                </Border>
 
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="10,4"/>
-                <TextBlock Text="Zegar aparatu:" VerticalAlignment="Center"/>
-                <ComboBox x:Name="CameraCombo" Width="190" Margin="6,3,0,3" SelectionChanged="CameraCombo_SelectionChanged"
-                          ToolTip="Model aparatu (z EXIF), którego zegar chcesz skorygować"/>
-                <TextBox x:Name="OffsetBox" Width="90" Margin="6,3,0,3" VerticalContentAlignment="Center"
-                         ToolTip="Przesunięcie dodawane do czasu EXIF, np. +01:00:00, -00:03:20, +1.00:00:00 (dni)"/>
-                <Button Content="Ustaw" Click="SetOffsetBtn_Click"
-                        ToolTip="Stosuje wpisane przesunięcie do wszystkich zdjęć wybranego aparatu (zapamiętywane)"/>
-                <Button Content="Kalibruj" Click="CalibrateBtn_Click"
-                        ToolTip="Zaznacz 2 zdjęcia tej samej sceny z różnych aparatów (jedno z GPS) albo 1 zdjęcie i wskaż na mapie, gdzie było zrobione (wymaga śladu GPS)"/>
+                <Border Style="{StaticResource ToolGroup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Pokaż:" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                        <ComboBox x:Name="GpsFilterCombo" Width="120" Margin="0,3" VerticalContentAlignment="Center" SelectedIndex="0"
+                                  SelectionChanged="GpsFilterCombo_SelectionChanged"
+                                  ToolTip="Filtr listy zdjęć: wszystkie, tylko z lokalizacją (GPS) albo tylko bez lokalizacji">
+                            <ComboBoxItem Content="wszystkie"/>
+                            <ComboBoxItem Content="z lokalizacją"/>
+                            <ComboBoxItem Content="bez lokalizacji"/>
+                        </ComboBox>
+                        <TextBlock x:Name="CountText" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
 
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="10,4"/>
-                <TextBlock Text="Nowa sesja po przerwie" VerticalAlignment="Center"/>
-                <TextBox x:Name="SessionGapBox" Width="40" Margin="6,3,0,3" VerticalContentAlignment="Center"
-                         LostFocus="SessionGapBox_LostFocus" KeyDown="SessionGapBox_KeyDown"
-                         ToolTip="Przerwa w minutach, po której zaczyna się nowa sesja na liście (domyślnie 30)"/>
-                <TextBlock Text="min" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                <Border Style="{StaticResource ToolGroup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Ślad GPS:" VerticalAlignment="Center"/>
+                        <Button Content="Wczytaj…" Click="LoadTrackBtn_Click"
+                                ToolTip="GPX, KML lub JSON z historii lokalizacji Google (Records.json, Timeline.json, Semantic Location History)"/>
+                        <Button Content="Wyczyść" Click="ClearTrackBtn_Click"
+                                ToolTip="Usuwa wszystkie wczytane ślady GPS z mapy i z pamięci programu (pliki śladów pozostają na dysku)"/>
+                        <TextBlock x:Name="TrackInfo" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="#555"
+                                   MaxWidth="230" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ToolGroup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Foldery ref.:" VerticalAlignment="Center"
+                                   ToolTip="Zdjęcia z GPS z tych folderów (np. z telefonu) służą tylko jako źródło podpowiedzi"/>
+                        <Button Content="+ Dodaj…" Click="AddRefFolderBtn_Click"
+                                ToolTip="Folder ze zdjęciami z telefonu (z lokalizacją) z tego samego okresu — źródło podpowiedzi pozycji"/>
+                        <Button Content="Wyczyść" Click="ClearRefFoldersBtn_Click"
+                                ToolTip="Usuwa wszystkie foldery referencyjne (zdjęcia na dysku pozostają bez zmian)"/>
+                        <TextBlock x:Name="RefInfo" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="#555"
+                                   MaxWidth="200" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ToolGroup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Zegar aparatu:" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="CameraCombo" Width="170" Margin="6,3,0,3" SelectionChanged="CameraCombo_SelectionChanged"
+                                  ToolTip="Model aparatu (z EXIF), którego zegar chcesz skorygować"/>
+                        <TextBox x:Name="OffsetBox" Width="85" Margin="6,3,0,3" VerticalContentAlignment="Center"
+                                 ToolTip="Przesunięcie dodawane do czasu EXIF, np. +01:00:00, -00:03:20, +1.00:00:00 (dni)"/>
+                        <Button Content="Ustaw" Click="SetOffsetBtn_Click"
+                                ToolTip="Stosuje wpisane przesunięcie do wszystkich zdjęć wybranego aparatu (zapamiętywane)"/>
+                        <Button Content="Kalibruj" Click="CalibrateBtn_Click"
+                                ToolTip="Zaznacz 2 zdjęcia tej samej sceny z różnych aparatów (jedno z GPS) albo 1 zdjęcie i wskaż na mapie, gdzie było zrobione (wymaga śladu GPS)"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource ToolGroup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Nowa sesja po" VerticalAlignment="Center"/>
+                        <TextBox x:Name="SessionGapBox" Width="40" Margin="6,3,0,3" VerticalContentAlignment="Center"
+                                 LostFocus="SessionGapBox_LostFocus" KeyDown="SessionGapBox_KeyDown"
+                                 ToolTip="Przerwa w minutach, po której zaczyna się nowa sesja na liście (domyślnie 30)"/>
+                        <TextBlock Text="min przerwy" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                    </StackPanel>
+                </Border>
             </WrapPanel>
         </Border>
 
@@ -122,9 +160,15 @@
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="340"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="ListColumn" Width="340" MinWidth="230" MaxWidth="600"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*" MinWidth="420"/>
             </Grid.ColumnDefinitions>
+
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                          ResizeBehavior="PreviousAndNext" ResizeDirection="Columns" Background="Transparent"
+                          Cursor="SizeWE" DragCompleted="ListSplitter_DragCompleted"
+                          ToolTip="Przeciągnij, aby zmienić szerokość listy zdjęć (zapamiętywana)"/>
 
             <ListBox x:Name="PhotoList" Grid.Column="0" Margin="6"
                      SelectionMode="Extended"
@@ -225,7 +269,7 @@
                 </ListBox.ItemTemplate>
             </ListBox>
 
-            <Grid Grid.Column="1" Margin="4,6,6,6">
+            <Grid Grid.Column="2" Margin="1,6,6,6">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
@@ -267,10 +311,12 @@
                         <Button x:Name="UndoButton" Content="Cofnij zapis (Ctrl+Z)" Click="UndoButton_Click" IsEnabled="False"
                                 ToolTipService.ShowOnDisabled="True"
                                 ToolTip="Przywraca stan sprzed ostatniego zapisu lokalizacji (działa do zamknięcia programu)"/>
-                        <CheckBox x:Name="ApplyAllCheck" Content="wszystkie bez GPS"
-                                  ToolTip="Zapis (Enter) obejmuje wszystkie zdjęcia bez GPS, a nie tylko zaznaczone"/>
-                        <CheckBox x:Name="DeleteOriginalCheck" Content="usuń oryginał po zapisie" Click="DeleteOriginalCheck_Click"
-                                  ToolTip="Po zapisie zostaje tylko plik …_LOCPT. Oryginał można odzyskać (Ctrl+Z) tylko do zamknięcia programu."/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <CheckBox x:Name="ApplyAllCheck" Content="wszystkie bez GPS"
+                                      ToolTip="Zapis (Enter) obejmuje wszystkie zdjęcia bez GPS, a nie tylko zaznaczone"/>
+                            <CheckBox x:Name="DeleteOriginalCheck" Content="usuń oryginał po zapisie" Click="DeleteOriginalCheck_Click"
+                                      ToolTip="Po zapisie zostaje tylko plik …_LOCPT. Oryginał można odzyskać (Ctrl+Z) tylko do zamknięcia programu."/>
+                        </StackPanel>
                     </WrapPanel>
                     <WrapPanel Orientation="Horizontal">
                         <WrapPanel.Resources>
@@ -279,17 +325,21 @@
                                 <Setter Property="Padding" Value="8,3"/>
                             </Style>
                         </WrapPanel.Resources>
-                        <TextBlock Text="Miejsca:" VerticalAlignment="Center"/>
-                        <ComboBox x:Name="PlacesCombo" Width="260" Margin="6,2,0,2"
-                                  DisplayMemberPath="Display" SelectionChanged="PlacesCombo_SelectionChanged"
-                                  ToolTip="Ulubione (★) i ostatnio użyte miejsca — wybór ustawia punkt na mapie"/>
-                        <Button Content="★ Zapisz" Click="AddFavoriteBtn_Click" ToolTip="Dodaj punkt mapy do ulubionych"/>
-                        <Button Content="Usuń" Click="RemovePlaceBtn_Click" ToolTip="Usuń wybrane miejsce z listy"/>
-                        <Button Content="Kopiuj (Ctrl+C)" Click="CopyBtn_Click"
-                                ToolTip="Kopiuje współrzędne punktu mapy do schowka"/>
-                        <Button Content="Wklej (Ctrl+V)" Click="PasteBtn_Click"
-                                ToolTip="Współrzędne, link Google Maps/OSM lub adres ze schowka"/>
-                        <TextBlock x:Name="AddressText" Margin="12,0,0,0" VerticalAlignment="Center"
+                        <StackPanel Orientation="Horizontal" Margin="0,0,6,0">
+                            <TextBlock Text="Miejsca:" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="PlacesCombo" Width="240" Margin="6,2,0,2"
+                                      DisplayMemberPath="Display" SelectionChanged="PlacesCombo_SelectionChanged"
+                                      ToolTip="Ulubione (★) i ostatnio użyte miejsca — wybór ustawia punkt na mapie"/>
+                            <Button Content="★ Zapisz" Click="AddFavoriteBtn_Click" ToolTip="Dodaj punkt mapy do ulubionych"/>
+                            <Button Content="Usuń" Click="RemovePlaceBtn_Click" ToolTip="Usuń wybrane miejsce z listy"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,6,0">
+                            <Button Content="Kopiuj (Ctrl+C)" Click="CopyBtn_Click" Margin="0,2,0,2"
+                                    ToolTip="Kopiuje współrzędne punktu mapy do schowka"/>
+                            <Button Content="Wklej (Ctrl+V)" Click="PasteBtn_Click"
+                                    ToolTip="Współrzędne, link Google Maps/OSM lub adres ze schowka"/>
+                        </StackPanel>
+                        <TextBlock x:Name="AddressText" Margin="6,0,0,0" VerticalAlignment="Center"
                                    Foreground="#555" TextTrimming="CharacterEllipsis" MaxWidth="520"/>
                     </WrapPanel>
                     <TextBlock Foreground="#888" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"
@@ -318,7 +368,7 @@
                 </Border>
             </Grid>
 
-            <Border x:Name="EnlargedOverlay" Grid.Column="1" Background="#111111"
+            <Border x:Name="EnlargedOverlay" Grid.Column="2" Background="#111111"
                     Visibility="Collapsed" MouseDown="EnlargedOverlay_MouseDown">
                 <Grid>
                     <Image x:Name="EnlargedImage" Stretch="Uniform" Margin="10"/>

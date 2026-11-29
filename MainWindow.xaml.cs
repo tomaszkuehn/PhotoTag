@@ -66,6 +66,8 @@ public partial class MainWindow : Window
         Loaded += OnLoaded;
         PreviewKeyDown += Window_PreviewKeyDown;
         SessionGapBox.Text = _settings.SessionGapMinutes.ToString(CultureInfo.InvariantCulture);
+        if (_settings.PhotoListWidth is double lw && lw >= ListColumn.MinWidth && lw <= ListColumn.MaxWidth)
+            ListColumn.Width = new GridLength(lw);
         RefreshPlaces();
         try
         {
@@ -1812,6 +1814,13 @@ public partial class MainWindow : Window
 
     /// <summary>Opis wpisany w pole i niezatwierdzony (bez utraty fokusu) przepadałby przy zamknięciu okna.</summary>
     private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e) => CommitDescription();
+
+    /// <summary>Szerokość listy zdjęć ustawiona przeciągnięciem podziału — zapamiętywana na kolejne uruchomienia.</summary>
+    private void ListSplitter_DragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
+    {
+        _settings.PhotoListWidth = Math.Round(ListColumn.ActualWidth);
+        SettingsService.Save(_settings);
+    }
 
     private void ExitMenu_Click(object sender, RoutedEventArgs e) => Close();
 

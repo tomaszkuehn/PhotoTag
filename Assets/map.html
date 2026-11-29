@@ -8,17 +8,18 @@
     html, body { height: 100%; margin: 0; font-family: 'Segoe UI', sans-serif; }
     #map { height: 100%; }
     #toolbar {
-        position: absolute; top: 8px; left: 56px; right: 8px; z-index: 1000;
+        position: absolute; top: 8px; left: 56px; right: 62px; z-index: 1000; /* z prawej miejsce na przełącznik warstw */
         display: flex; gap: 6px; pointer-events: none;
     }
     #toolbar > * { pointer-events: auto; }
     #q {
-        flex: 1; max-width: 420px; padding: 7px 10px;
+        flex: 1; min-width: 80px; max-width: 420px; padding: 7px 10px;
         border: 1px solid #999; border-radius: 6px; font-size: 13px;
     }
     #toolbar button {
         padding: 7px 14px; border: 1px solid #888; border-radius: 6px;
         background: #fff; cursor: pointer; font-size: 13px;
+        flex-shrink: 0; white-space: nowrap;
     }
     #toolbar button:hover { background: #eef6ff; }
     #dirClear { display: none; }
