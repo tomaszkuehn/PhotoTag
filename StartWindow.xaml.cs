@@ -13,13 +13,15 @@ public partial class StartWindow : Window
         Func<Task<string?>> PickFolder,
         Func<Task<string?>> LoadTrack,
         Func<Task<string?>> AddReference,
-        Action OpenGuide);
+        Action OpenGuide,
+        Action StartTour);
 
     private readonly Actions _actions;
 
     public StartWindow(Actions actions, bool showAtStart)
     {
         InitializeComponent();
+        Services.ScreenFit.Apply(this);
         _actions = actions;
         ShowAtStartCheck.IsChecked = showAtStart;
     }
@@ -56,6 +58,8 @@ public partial class StartWindow : Window
 
     private async void RefBtn_Click(object sender, RoutedEventArgs e) =>
         await RunStep(RefBtn, _actions.AddReference, Step2Result, Step2No);
+
+    private void TourBtn_Click(object sender, RoutedEventArgs e) => _actions.StartTour();
 
     private void GuideBtn_Click(object sender, RoutedEventArgs e) => _actions.OpenGuide();
 

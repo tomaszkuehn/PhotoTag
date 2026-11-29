@@ -30,6 +30,7 @@ public partial class OrderWindow : Window
     public OrderWindow(MainWindow main, PhotoItem? focus)
     {
         InitializeComponent();
+        ScreenFit.Apply(this);
         _main = main;
         Tiles.ItemsSource = _tiles;
         foreach (var item in main.Photos)

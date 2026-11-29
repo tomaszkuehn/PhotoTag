@@ -24,11 +24,16 @@
                 <MenuItem Header="_Dodaj kolejny folder…" Click="AddFolderBtn_Click"/>
                 <MenuItem Header="_Wyczyść listę zdjęć (zamknij foldery)" Click="RemoveFoldersMenu_Click"/>
                 <MenuItem Header="_Odśwież" Click="RefreshBtn_Click"/>
+                <MenuItem x:Name="SkipDuplicatesMenu" Header="Pomijaj _duplikaty zdjęć" IsCheckable="True"
+                          Click="SkipDuplicatesMenu_Click"
+                          ToolTip="To samo zdjęcie w kilku folderach pokazywane raz: kopia z GPS, a gdy żadna nie ma — z najwyższego folderu. Kopie z różnymi pozycjami GPS — wszystkie. Pliki na dysku bez zmian."/>
                 <MenuItem Header="Otwórz folder w _Eksploratorze" Click="OpenInExplorerMenu_Click"/>
                 <Separator/>
                 <MenuItem Header="_Zakończ" InputGestureText="Alt+F4" Click="ExitMenu_Click"/>
             </MenuItem>
             <MenuItem Header="Pomo_c">
+                <MenuItem Header="P_rzewodnik krok po kroku…" Click="TourMenu_Click" FontWeight="SemiBold"
+                          ToolTip="Prowadzi przez wczytanie zdjęć i dopisanie lokalizacji — podświetla, co kliknąć"/>
                 <MenuItem Header="_Jak zacząć (kreator)…" Click="StartGuideMenu_Click"/>
                 <MenuItem Header="_Poradnik (PDF)" Click="GuidePdfMenu_Click"/>
                 <Separator/>
@@ -59,7 +64,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="Folder:" VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <TextBox x:Name="FolderBox" Width="230" IsReadOnly="True" VerticalContentAlignment="Center" Margin="0,3"/>
-                        <Button Content="Otwórz folder…" Click="OpenFolderBtn_Click" FontWeight="SemiBold"
+                        <Button x:Name="OpenFolderBtn" Content="Otwórz folder…" Click="OpenFolderBtn_Click" FontWeight="SemiBold"
                                 ToolTip="Wczytuje zdjęcia z folderu (zastępuje obecną listę). Można też przeciągnąć folder na okno."/>
                         <Button Content="+ Dodaj folder…" Click="AddFolderBtn_Click"
                                 ToolTip="Dołącza zdjęcia z kolejnego folderu do listy (np. drugi aparat, drugi dzień wyjazdu)"/>
@@ -96,7 +101,7 @@
                 <Border Style="{StaticResource ToolGroup}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="Ślad GPS:" VerticalAlignment="Center"/>
-                        <Button Content="Wczytaj…" Click="LoadTrackBtn_Click"
+                        <Button x:Name="LoadTrackBtn" Content="Wczytaj…" Click="LoadTrackBtn_Click"
                                 ToolTip="GPX, KML lub JSON z historii lokalizacji Google (Records.json, Timeline.json, Semantic Location History)"/>
                         <Button Content="Wyczyść" Click="ClearTrackBtn_Click"
                                 ToolTip="Usuwa wszystkie wczytane ślady GPS z mapy i z pamięci programu (pliki śladów pozostają na dysku)"/>
@@ -109,7 +114,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="Foldery ref.:" VerticalAlignment="Center"
                                    ToolTip="Zdjęcia z GPS z tych folderów (np. z telefonu) służą tylko jako źródło podpowiedzi"/>
-                        <Button Content="+ Dodaj…" Click="AddRefFolderBtn_Click"
+                        <Button x:Name="AddRefFolderBtn" Content="+ Dodaj…" Click="AddRefFolderBtn_Click"
                                 ToolTip="Folder ze zdjęciami z telefonu (z lokalizacją) z tego samego okresu — źródło podpowiedzi pozycji"/>
                         <Button Content="Wyczyść" Click="ClearRefFoldersBtn_Click"
                                 ToolTip="Usuwa wszystkie foldery referencyjne (zdjęcia na dysku pozostają bez zmian)"/>

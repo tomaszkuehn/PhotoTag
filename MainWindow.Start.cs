@@ -28,7 +28,8 @@ public partial class MainWindow
                 PickFolder: () => OpenFolderAsync(add: false),
                 LoadTrack: LoadTrackAsync,
                 AddReference: AddRefFolderAsync,
-                OpenGuide: OpenGuidePdf),
+                OpenGuide: OpenGuidePdf,
+                StartTour: StartTour),
             _settings.ShowStartGuide)
         { Owner = this };
         _startWindow.Closed += (_, _) =>

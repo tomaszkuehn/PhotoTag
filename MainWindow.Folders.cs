@@ -347,6 +347,15 @@ public partial class MainWindow
                 !Path.GetFileNameWithoutExtension(i.Path).EndsWith("_LOCPT", StringComparison.OrdinalIgnoreCase) &&
                 locptPaths.Contains(ResolveTargetPath(i.Path)));
 
+            var duplicates = new List<PhotoItem>();
+            if (_settings.SkipDuplicates)
+            {
+                var all = found;
+                var dup = await Task.Run(() => RemoveDuplicates(all), ct);
+                found = dup.Kept;
+                duplicates = dup.Hidden;
+            }
+
             CommitDescription();
             _descStores.Clear();
             foreach (var item in found)
@@ -384,6 +393,7 @@ public partial class MainWindow
             else
                 summary = $"Wczytano {found.Count} zdjęć" + (folders.Count > 1 ? $" z {folders.Count} folderów" : "") +
                           $"; {found.Count(i => !i.HasGps && !i.GpsError)} bez GPS, {found.Count(i => i.GpsFromDevice)} z GPS z aparatu." +
+                          (duplicates.Count > 0 ? $" Pominięto duplikaty: {duplicates.Count} (Plik → Pomijaj duplikaty zdjęć)." : "") +
                           (unsupported.Count > 0 ? $" Pominięte (nieobsługiwane): {FormatUnsupported(unsupported)}." : "");
             StatusText.Text = summary +
                               (found.Count > 0 ? " Wybierz zdjęcie, kliknij miejsce na mapie i naciśnij Enter." : "");

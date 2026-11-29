@@ -5,6 +5,9 @@ namespace PhotoTag.Services;
 
 public sealed record SavedPlace(string Name, double Lat, double Lng);
 
+/// <summary>Położenie i rozmiar okna (DIP) przy ostatnim zamknięciu.</summary>
+public sealed record WindowPlacement(double Left, double Top, double Width, double Height, bool Maximized);
+
 public sealed class AppSettings
 {
     /// <summary>Starsze wersje: jeden folder. Teraz tylko do migracji — patrz <see cref="Folders"/>.</summary>
@@ -24,6 +27,9 @@ public sealed class AppSettings
     public int SessionGapMinutes { get; set; } = 30;
     /// <summary>Szerokość listy zdjęć (px) ustawiona przeciągnięciem podziału; null = domyślna.</summary>
     public double? PhotoListWidth { get; set; }
+    /// <summary>Ukrywanie duplikatów (to samo zdjęcie w kilku folderach) — zostaje kopia z GPS albo z najwyższego folderu.</summary>
+    public bool SkipDuplicates { get; set; } = true;
+    public WindowPlacement? Window { get; set; }
     /// <summary>Ręcznie ustawiony czas lokalny zdjęcia (ścieżka → czas), np. po przesunięciu na liście.</summary>
     public Dictionary<string, DateTime> TimeOverrides
     {

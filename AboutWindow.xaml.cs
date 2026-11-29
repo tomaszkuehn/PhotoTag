@@ -39,6 +39,7 @@ public partial class AboutWindow : Window
     public AboutWindow()
     {
         InitializeComponent();
+        Services.ScreenFit.Apply(this);
         ProductText.Text = Product;
         DescriptionText.Text = Attr<AssemblyDescriptionAttribute>()?.Description ?? "";
         VersionText.Text = Version;
