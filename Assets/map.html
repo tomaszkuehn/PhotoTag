@@ -33,9 +33,9 @@
 </head>
 <body>
 <div id="toolbar">
-    <input id="q" placeholder="Miejsce, adres, współrzędne (50.06, 19.94 / 50°03'N 19°56'E) lub link Google Maps…"/>
-    <button onclick="search()">Szukaj</button>
-    <button onclick="openStreetView()">Street View ↗</button>
+    <input id="q" title="Nazwa miejsca, adres, współrzędne lub link Google Maps / OSM — Enter wyszukuje" placeholder="Miejsce, adres, współrzędne (50.06, 19.94 / 50°03'N 19°56'E) lub link Google Maps…"/>
+    <button onclick="search()" title="Szuka miejsca, adresu lub współrzędnych i ustawia tam punkt (Enter)">Szukaj</button>
+    <button onclick="openStreetView()" title="Otwiera Google Street View dla punktu mapy (S)">Street View ↗</button>
     <button id="dirClear" onclick="setDirection(null, true)" title="Usuń kierunek zdjęcia">Kierunek ✕</button>
 </div>
 <div id="map"></div>

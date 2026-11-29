@@ -180,16 +180,17 @@ public partial class MainWindow : Window
     private void SendPhotosToMap()
     {
         _mapIds.Clear();
+        // na mapie tylko zdjęcia pokazane na liście (filtr „Pokaż:”)
+        var shown = ShownItems();
         var mainPaths = new HashSet<string>(_items.Select(i => i.Path), StringComparer.OrdinalIgnoreCase);
-        var tagged = _items.Where(i => i.HasGps && !i.GpsError).Select(i => (Item: i, Ref: false)).ToList();
+        var tagged = shown.Where(i => i.HasGps && !i.GpsError).Select(i => (Item: i, Ref: false)).ToList();
 
-        var dated = _items.Where(i => i.HasValidDate).ToList();
-        if (dated.Count > 0)
+        // zdjęcia referencyjne tylko w okolicy dat pokazanych zdjęć (zdjęcie ze złą datą nie poszerza zakresu)
+        var windows = TimeWindows(shown, TimeSpan.FromDays(1));
+        if (windows.Count > 0)
         {
-            var from = dated.Min(i => i.TimeUtc).AddDays(-1);
-            var to = dated.Max(i => i.TimeUtc).AddDays(1);
             tagged.AddRange(_refItems
-                .Where(r => r.TimeUtc >= from && r.TimeUtc <= to && !mainPaths.Contains(r.Path))
+                .Where(r => !mainPaths.Contains(r.Path) && InWindows(windows, r.TimeUtc))
                 .Take(5000)
                 .Select(r => (Item: r, Ref: true)));
         }
@@ -227,13 +228,47 @@ public partial class MainWindow : Window
         PostToMap(new { type = "photos", items, route });
     }
 
+    /// <summary>
+    /// Przedziały czasu UTC [t − pad, t + pad] wokół zdjęć z datą, scalone gdy na siebie zachodzą.
+    /// Odstające daty dają własny, wąski przedział zamiast poszerzać jeden zakres od min do max.
+    /// </summary>
+    private static List<(DateTime From, DateTime To)> TimeWindows(IEnumerable<PhotoItem> items, TimeSpan pad)
+    {
+        var result = new List<(DateTime From, DateTime To)>();
+        foreach (var t in items.Where(i => i.HasValidDate).Select(i => i.TimeUtc).OrderBy(t => t))
+        {
+            var from = t - pad;
+            var to = t + pad;
+            if (result.Count > 0 && from <= result[^1].To)
+                result[^1] = (result[^1].From, to);
+            else
+                result.Add((from, to));
+        }
+        return result;
+    }
+
+    private static bool InWindows(List<(DateTime From, DateTime To)> windows, DateTime t)
+    {
+        int lo = 0, hi = windows.Count - 1;
+        while (lo <= hi)
+        {
+            var mid = (lo + hi) / 2;
+            if (t < windows[mid].From) hi = mid - 1;
+            else if (t > windows[mid].To) lo = mid + 1;
+            else return true;
+        }
+        return false;
+    }
+
     private void SendTrackToMap()
     {
         var segments = new List<List<double[]>>();
-        var dated = _items.Where(i => i.HasValidDate).ToList();
-        if (_tracks.Count > 0 && dated.Count > 0)
+        // ślad tylko w okolicy (±12 h) dat pokazanych zdjęć — osobno dla każdego skupiska dat,
+        // więc pojedyncze zdjęcie ze złą datą nie wciąga na mapę śladu z całych miesięcy
+        var windows = _tracks.Count > 0 ? TimeWindows(ShownItems(), TimeSpan.FromHours(12)) : new();
+        if (windows.Count > 0)
         {
-            var pts = _tracks.Range(dated.Min(i => i.TimeUtc).AddHours(-12), dated.Max(i => i.TimeUtc).AddHours(12)).ToList();
+            var pts = windows.SelectMany(w => _tracks.Range(w.From, w.To)).ToList();
             var step = Math.Max(1, pts.Count / 20000);
             TrackPoint? prev = null;
             for (int i = 0; i < pts.Count; i += step)
@@ -400,6 +435,8 @@ public partial class MainWindow : Window
         var current = _current;
         CollectionViewSource.GetDefaultView(_items).Filter = filter == 0 ? null : o => IsShown((PhotoItem)o);
         UpdateCounts();
+        SendPhotosToMap();
+        SendTrackToMap();
         if (current is not null)
             MaintainSelection(current);
         else if (ShownItems().FirstOrDefault() is { } first)

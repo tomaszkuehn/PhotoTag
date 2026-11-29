@@ -189,11 +189,20 @@ public partial class MainWindow
         return await LoadFoldersAsync(file);
     }
 
+    /// <summary>„Wyczyść listę” — zamyka wszystkie foldery; pliki na dysku zostają bez zmian.</summary>
     private async void RemoveFoldersMenu_Click(object sender, RoutedEventArgs e)
     {
+        if (_folders.Count == 0 && _items.Count == 0)
+        {
+            StatusText.Text = "Lista zdjęć jest już pusta.";
+            return;
+        }
+        CommitDescription();
         _folders.Clear();
+        _declinedSubfolders.Clear();
         SaveFolders();
         await LoadFoldersAsync();
+        StatusText.Text = "Wyczyszczono listę zdjęć — pliki na dysku pozostały bez zmian. " + StatusText.Text;
     }
 
     private async void RefreshBtn_Click(object sender, RoutedEventArgs e) => await LoadFoldersAsync();
